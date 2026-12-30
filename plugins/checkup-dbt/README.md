@@ -75,7 +75,7 @@ Number of columns that have descriptions.
 
 #### DbtColumnsWithoutDescriptionMetric
 
-Number of columns missing descriptions.
+Number of columns missing descriptions. The diagnostic lists them.
 
 ### Test Metrics
 
@@ -111,7 +111,7 @@ Number of output models with descriptions.
 
 #### DbtOutputModelsWithoutDescriptionMetric
 
-Number of output models missing descriptions.
+Number of output models missing descriptions. The diagnostic lists them.
 
 #### DbtOutputModelsWithoutContractsMetric
 

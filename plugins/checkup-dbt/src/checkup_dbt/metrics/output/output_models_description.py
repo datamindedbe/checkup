@@ -5,7 +5,7 @@ from checkup_dbt.manifest_query import (
     is_output_model,
     without_description,
 )
-from checkup_dbt.metrics.base import DbtCountMetric
+from checkup_dbt.metrics.base import DbtCountMetric, DbtDiagnosticMetric
 
 
 class DbtOutputModelsWithDescriptionMetric(DbtCountMetric):
@@ -16,9 +16,10 @@ class DbtOutputModelsWithDescriptionMetric(DbtCountMetric):
     log_message: ClassVar[str] = "Found {value} output models with descriptions"
 
 
-class DbtOutputModelsWithoutDescriptionMetric(DbtCountMetric):
+class DbtOutputModelsWithoutDescriptionMetric(DbtDiagnosticMetric):
     name: str = "dbt_output_models_without_description"
     description: str = "Number of output models without descriptions"
     unit: str = "models"
     predicate = staticmethod(lambda n: is_output_model(n) and without_description(n))
+    diagnostic_prefix: ClassVar[str] = "Output models without description"
     log_message: ClassVar[str] = "Found {value} output models without descriptions"
